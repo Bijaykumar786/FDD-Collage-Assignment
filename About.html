@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bijay Academy - About Us</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #4a6da7;
+        --secondary: #7b9acc;
+        --accent: #f47a60;
+        --light: #f5f7fa;
+        --dark: #2c3e50;
+        --success: #28a745;
+        --warning: #ffc107;
+        --danger: #dc3545;
+      }
+
+      body {
+        background-color: var(--light);
+        color: var(--dark);
+        line-height: 1.6;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header & Navigation */
+      header {
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-left: 25px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .auth-buttons {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--secondary);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background-color: var(--dark);
+        margin: 2px 0;
+        transition: all 0.3s ease;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 80px 0;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto 30px;
+      }
+
+      /* Section Styles */
+      section {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      /* About Content */
+      .about-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .about-content p {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin: 40px 0;
+      }
+
+      .value-card {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s ease;
+      }
+
+      .value-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .value-icon {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+        text-align: center;
+        margin: 50px 0;
+      }
+
+      .stat {
+        background-color: white;
+        padding: 30px 20px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      /* Team Section */
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .team-member {
+        text-align: center;
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .team-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin: 0 auto 15px;
+        background-color: #ddd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: var(--primary);
+      }
+
+      .team-member h3 {
+        margin-bottom: 5px;
+      }
+
+      .team-role {
+        color: var(--primary);
+        margin-bottom: 15px;
+        font-weight: 500;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--dark);
+        color: white;
+        padding: 40px 0 20px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .footer-column h3 {
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-column a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .footer-column a:hover {
+        color: white;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+      }
+
+      .social-links a {
+        display: inline-block;
+        width: 40px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        text-align: center;
+        line-height: 40px;
+        transition: background-color 0.3s ease;
+      }
+
+      .social-links a:hover {
+        background-color: var(--primary);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+        color: #ccc;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 768px) {
+        .nav-links {
+          position: fixed;
+          top: 70px;
+          left: -100%;
+          width: 100%;
+          height: calc(100vh - 70px);
+          background-color: white;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          transition: left 0.3s ease;
+          gap: 30px;
+        }
+
+        .nav-links.active {
+          left: 0;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .hamburger.active span:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+          opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+          transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .auth-buttons {
+          display: none;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header>
+      <div class="container">
+        <nav>
+          <a href="#" class="logo">Bijay Academy</a>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html" class="active">About</a></li>
+            <li><a href="Courses.html">Courses</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+          </ul>
+          <div class="auth-buttons">
+            <a href="Login.html">
+              <button class="btn btn-outline">Login</button></a
+            >
+            <a href="signup.html"
+              ><button class="btn btn-primary">Sign Up</button></a
+            >
+          </div>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1>About Bijay Academy</h1>
+        <p>Transforming education through innovation and technology</p>
+        <a href="Courses.html" class="btn btn-primary">Explore Our Courses</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section>
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Story</h2>
+          <p>
+            Bijay Academy was founded with a vision to make quality education
+            accessible to everyone
+          </p>
+        </div>
+
+        <div class="about-content">
+          <p>
+            Bijay Academy was established in 2015 by a group of educators and
+            technologists who believed that learning should be without
+            boundaries. We noticed that traditional education systems were
+            failing to keep up with the rapid changes in technology and the job
+            market.
+          </p>
+
+          <p>
+            Our mission is to bridge the gap between traditional education and
+            the skills needed in the modern world. We've created a platform that
+            offers cutting-edge courses taught by industry experts, providing
+            our students with practical knowledge that they can immediately
+            apply in their careers.
+          </p>
+
+          <p>
+            Today, Bijay Academy serves over 500,000 students from around the world,
+            offering courses in technology, business, design, and more. We're
+            proud to have helped thousands of students launch new careers,
+            advance in their current roles, and pursue their passions.
+          </p>
+        </div>
+
+        <div class="stats-container">
+          <div class="stat">
+            <div class="stat-number">500K+</div>
+            <div class="stat-label">Students Enrolled</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">1000+</div>
+            <div class="stat-label">Courses Available</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Expert Instructors</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">Satisfaction Rate</div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>Our Values</h2>
+          <p>The principles that guide everything we do at Bijay Academy</p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>Quality Education</h3>
+            <p>
+              We're committed to providing the highest quality learning
+              materials and instruction.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <h3>Accessibility</h3>
+            <p>
+              We believe education should be available to everyone, regardless
+              of their background.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Community</h3>
+            <p>
+              We foster a supportive learning community where students can grow
+              together.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <h3>Innovation</h3>
+            <p>
+              We continuously explore new technologies and methods to improve
+              learning outcomes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section style="background-color: #f9f9f9">
+      <div class="container">
+        <div class="section-title">
+          <h2>Leadership Team</h2>
+          <p>
+            Meet the passionate educators and professionals behind Bijay Academy
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-member">
+            <div class="team-img">
+              <img
+                src="https://tse4.mm.bing.net/th/id/OIP.Uwfh2dAGUCGWrB_lAidBKgHaGZ?rs=1&pid=ImgDetMain&o=7&rm=3"
+                alt="Sarah Johnson"
+                style="
+                  border-radius: 50%;
+                  width: 80px;
+                  height: 80px;
+                  object-fit: cover;
+                  object-position: center;
+                "
+              />
+            </div>
+            <h3>Sarah Johnson</h3>
+            <div class="team-role">Founder & CEO</div>
+            <p>Education enthusiast with 15+ years of experience in EdTech</p>
+          </div>
+
+          <div class="team-member">
+            <div class="team-img">
+              <img
+                src="https://img.freepik.com/premium-photo/woman-with-glasses-standing-front-group-people_99233-29679.jpg"
+                alt="Michael Chen"
+                style="
+                  border-radius: 50%;
+                  width: 80px;
+                  height: 80px;
+                  object-fit: cover;
+                  object-position: center;
+                "
+              />
+            </div>
+            <h3>Michael Chen</h3>
+            <div class="team-role">Chief Learning Officer</div>
+            <p>Curriculum design expert and former university professor</p>
+          </div>
+
+          <div class="team-member">
+            <div class="team-img">
+              <img
+                src="https://tse1.mm.bing.net/th/id/OIP.DQkcg310NBWechVzbqJfLAHaEs?w=945&h=600&rs=1&pid=ImgDetMain&o=7&rm=3"
+                alt="Emily Rodriguez"
+                style="
+                  border-radius: 50%;
+                  width: 80px;
+                  height: 80px;
+                  object-fit: cover;
+                  object-position: center;
+                "
+              />
+            </div>
+            <h3>Emily Rodriguez</h3>
+            <div class="team-role">Head of Instruction</div>
+            <p>Specializes in interactive learning methodologies</p>
+          </div>
+
+          <div class="team-member">
+            <div class="team-img">
+              <img
+                src="https://tse1.mm.bing.net/th/id/OIP.lTVRqQRf7Bq7UiX2zMiK3QHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"
+                alt="David Kim"
+                style="
+                  border-radius: 50%;
+                  width: 80px;
+                  height: 80px;
+                  object-fit: cover;
+                  object-position: center;
+                "
+              />
+            </div>
+            <h3>David Kim</h3>
+            <div class="team-role">Technology Director</div>
+            <p>Leads our platform development and innovation efforts</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>Bijay Academy</h3>
+            <p>Providing quality education to everyone, everywhere.</p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Courses</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Connect With Us</h3>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="copyright">
+          &copy; 2025 Bijay Academy. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Menu Toggle
+      const hamburger = document.querySelector(".hamburger");
+      const navLinks = document.querySelector(".nav-links");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("active");
+          navLinks.classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>
